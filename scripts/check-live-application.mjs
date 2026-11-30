@@ -1,13 +1,10 @@
 import fs from 'node:fs';
-import vm from 'node:vm';
-import ts from 'typescript';
+import {loadServer} from './load-server.mjs';
 import {loadEnv} from 'vite';
 import {randomUUID} from 'node:crypto';
 const env=loadEnv('development',process.cwd(),'');
 if (process.argv[2]) env.APPLICATIONS_WEBHOOK_URL=process.argv[2];
-const exports={};
-const source=ts.transpileModule(fs.readFileSync('server/application-api.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
-vm.runInNewContext(`(function(exports){${source}\n})`,{Buffer,AbortSignal,fetch,URL})(exports);
+const exports=loadServer();
 const contact={full_name:'[TEST] FBALMUN Conference Setup',school:'Integration test - not a real applicant',grade:'10th Grade',email:'integration-test@example.invalid',phone:'05550000000'};
 const motivation='This is a synthetic integration test for the conference account setup. It checks the correct sheet and does not contain a real application or any real personal information.';
 const fixtures={

@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { 
   User, 
   Users, 
@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { COMMITTEES_DATA } from '../data/conferenceData';
 import { submitApplication } from '../lib/applications';
+import { HoneypotField } from './HoneypotField';
 import { PageView } from './Navbar';
 
 type ApplicationType = 'hub' | 'delegate' | 'delegation' | 'chairboard' | 'admin' | 'press';
@@ -75,6 +76,10 @@ export const ApplyPage: React.FC<ApplyPageProps> = ({
   const submittingRef = useRef(false);
   const [submitError, setSubmitError] = useState('');
   const [honeypot, setHoneypot] = useState<string>('');
+  // When the current form was opened; the server rejects submissions made implausibly fast.
+  const formStartedAt = useRef(Date.now());
+  useEffect(() => { formStartedAt.current = Date.now(); }, [activeRole]);
+  const spamGuard = () => ({ trap: honeypot, startedAt: formStartedAt.current });
 
   const [delegateForm, setDelegateForm] = useState({
     fullName: '',
@@ -166,11 +171,6 @@ export const ApplyPage: React.FC<ApplyPageProps> = ({
     e.preventDefault();
     if (submittingRef.current) return;
     setSubmitError('');
-
-    if (honeypot.trim().length > 0) {
-      setSubmitError('Please refresh the page and enter your details manually.');
-      return;
-    }
 
     if (validator()) {
       submittingRef.current = true;
@@ -396,18 +396,6 @@ export const ApplyPage: React.FC<ApplyPageProps> = ({
               </span>
             </div>
 
-            <div className="hidden" aria-hidden="true" style={{ display: 'none' }}>
-              <label htmlFor="hp_company_field">Do not fill this field</label>
-              <input
-                id="hp_company_field"
-                type="text"
-                name="company_title_verification"
-                tabIndex={-1}
-                autoComplete="off"
-                value={honeypot}
-                onChange={(e) => setHoneypot(e.target.value)}
-              />
-            </div>
 
             {activeRole === 'delegate' && (
               <div className="p-6 sm:p-10 rounded-2xl bg-[#0c0c14]/95 border border-white/10 shadow-2xl backdrop-blur-xl">
@@ -431,10 +419,11 @@ export const ApplyPage: React.FC<ApplyPageProps> = ({
                       motivation_letter: delegateForm.motivationLetter,
                       message: delegateForm.message,
                       references: delegateForm.references
-                    })
+                    }, spamGuard())
                   )} 
                   className="space-y-8"
                 >
+                  <HoneypotField id={`hp-${activeRole}`} value={honeypot} onChange={setHoneypot} />
                   <div>
                     <h3 className="text-base sm:text-lg font-bold text-white mb-4">General Information</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -660,10 +649,11 @@ export const ApplyPage: React.FC<ApplyPageProps> = ({
                       all_emails: delegationForm.allEmails,
                       all_phones: delegationForm.allPhones,
                       message: delegationForm.message
-                    })
+                    }, spamGuard())
                   )} 
                   className="space-y-8"
                 >
+                  <HoneypotField id={`hp-${activeRole}`} value={honeypot} onChange={setHoneypot} />
                   <div>
                     <h3 className="text-base sm:text-lg font-bold text-white mb-4">Delegation Setup</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -834,10 +824,11 @@ export const ApplyPage: React.FC<ApplyPageProps> = ({
                       q_disagreement: chairboardForm.qDisagreement,
                       message: chairboardForm.message,
                       references_text: chairboardForm.references
-                    })
+                    }, spamGuard())
                   )} 
                   className="space-y-8"
                 >
+                  <HoneypotField id={`hp-${activeRole}`} value={honeypot} onChange={setHoneypot} />
                   <div>
                     <h3 className="text-base sm:text-lg font-bold text-white mb-4">Personal Details</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1155,10 +1146,11 @@ export const ApplyPage: React.FC<ApplyPageProps> = ({
                       org_exp_list: adminForm.orgExpList,
                       references_text: adminForm.references,
                       message: adminForm.message
-                    })
+                    }, spamGuard())
                   )} 
                   className="space-y-8"
                 >
+                  <HoneypotField id={`hp-${activeRole}`} value={honeypot} onChange={setHoneypot} />
                   <div>
                     <h3 className="text-base sm:text-lg font-bold text-white mb-4">Personal Details</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -1304,10 +1296,11 @@ export const ApplyPage: React.FC<ApplyPageProps> = ({
                       camera_model: pressForm.cameraModel,
                       references_text: pressForm.references,
                       message: pressForm.message
-                    })
+                    }, spamGuard())
                   )} 
                   className="space-y-8"
                 >
+                  <HoneypotField id={`hp-${activeRole}`} value={honeypot} onChange={setHoneypot} />
                   <div>
                     <h3 className="text-base sm:text-lg font-bold text-white mb-4">Personal Details</h3>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

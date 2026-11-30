@@ -3,12 +3,9 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import { createHash, randomUUID, webcrypto } from 'node:crypto';
 import ts from 'typescript';
+import { loadServer } from './load-server.mjs';
 
-const exports = {};
-const source = fs.readFileSync('server/application-api.ts','utf8');
-const compiled = ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;
-vm.runInNewContext(`(function(exports){${compiled}\n})`,{Buffer,AbortSignal,fetch,URL})(exports);
-const { validateApplication, handleApplicationRequest, applicationFields } = exports;
+const { validateApplication, handleApplicationRequest, applicationFields, HONEYPOT_FIELD } = loadServer();
 const secret = 'test-only-secret-'.repeat(4);
 const env = {APPLICATIONS_WEBHOOK_URL:'https://script.google.com/macros/s/test-deployment/exec',APPLICATIONS_WEBHOOK_SECRET:secret};
 const contact = {full_name:'Test Applicant',school:'Test school',grade:'10th Grade',email:'test@example.invalid',phone:'05550000000'};
@@ -144,7 +141,30 @@ vm.runInNewContext(`(function(exports){${clientCode}\n})`, {
     return new Response(JSON.stringify({success:true,requestId:payload.requestId}));
   },
 })(clientExports);
-for (const [type,data] of Object.entries(fixtures)) await clientExports.submitApplication(type,data);
+for (const [type,data] of Object.entries(fixtures)) await clientExports.submitApplication(type,data,{trap:'',startedAt:Date.now()-60000});
+// Spam guard: a filled trap field gets the normal success reply but is never
+// written; an implausibly fast submission is rejected; neither reaches Sheets.
+{
+  const before=writes;
+  const send=payload=>handleApplicationRequest('POST',{'content-type':'application/json'},JSON.stringify(payload),env,liveMock);
+  const trapped={type:'press',data:fixtures.press,requestId:randomUUID(),[HONEYPOT_FIELD]:'http://spam.example',elapsedMs:60000};
+  const trapResult=await send(trapped);
+  assert.equal(trapResult.statusCode,200);
+  assert.equal(JSON.parse(trapResult.body).requestId,trapped.requestId);
+  for (const [type,elapsedMs] of [['press',2999],['song',1499]]) {
+    const fast=await send({type,data:fixtures[type],requestId:randomUUID(),[HONEYPOT_FIELD]:'',elapsedMs});
+    assert.equal(fast.statusCode,400);
+    assert.match(JSON.parse(fast.body).error,/take a moment/);
+  }
+  for (const bad of [{elapsedMs:'5000'},{elapsedMs:-1},{elapsedMs:1.5},{[HONEYPOT_FIELD]:5}]) {
+    assert.equal((await send({...valid,requestId:randomUUID(),...bad})).statusCode,400);
+  }
+  assert.equal(writes,before,'Spam must never reach Google Sheets');
+  for (const [type,elapsedMs] of [['press',3000],['song',1500]]) {
+    assert.equal((await send({type,data:fixtures[type],requestId:randomUUID(),[HONEYPOT_FIELD]:'',elapsedMs})).statusCode,200,type);
+  }
+  assert.equal(writes,before+2);
+}
 // The small migration patch must also upgrade a receiver without song support.
 vm.runInContext('delete APPLICATION_FIELDS.song; delete TAB_NAMES.song;',receiver);
 const songProbe={...validateApplication({type:'song',requestId:randomUUID(),data:fixtures.song}),secret};
@@ -152,4 +172,4 @@ assert.equal(receive(songProbe).success,false);
 vm.runInContext(fs.readFileSync('scripts/google-sheets/enable-songs.gs','utf8'),receiver);
 assert.equal(receive(songProbe).success,true);
 assert.equal(JSON.parse(receiver.doGet().content).receiverVersion,'fbalmun-sheets-song-v2');
-console.log(JSON.stringify({passed:true,formTypes:5,songRequests:true,legacySongPatch:true,localNetworkHttp:true,duplicateRetriesPrevented:true,unauthorizedReceiverBlocked:true,formulaInjectionBlocked:true,invalidPayloadsRejected:11,failuresDoNotReportSuccess:true,realGoogleCalls:0}));
+console.log(JSON.stringify({passed:true,formTypes:5,songRequests:true,legacySongPatch:true,localNetworkHttp:true,spamGuard:true,duplicateRetriesPrevented:true,unauthorizedReceiverBlocked:true,formulaInjectionBlocked:true,invalidPayloadsRejected:11,failuresDoNotReportSuccess:true,realGoogleCalls:0}));

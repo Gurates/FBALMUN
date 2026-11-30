@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, LoaderCircle, Music2, Send, X } from 'lucide-react';
 import { submitApplication } from '../lib/applications';
+import { HoneypotField } from './HoneypotField';
 
 interface SongRequestModalProps { onClose: () => void; }
 
@@ -11,6 +12,8 @@ export const SongRequestModal: React.FC<SongRequestModalProps> = ({ onClose }) =
   const [artist, setArtist] = useState('');
   const [status, setStatus] = useState<'idle' | 'sending' | 'success'>('idle');
   const [error, setError] = useState('');
+  const [trap, setTrap] = useState('');
+  const openedAt = useRef(Date.now());
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -34,7 +37,7 @@ export const SongRequestModal: React.FC<SongRequestModalProps> = ({ onClose }) =
       await submitApplication('song', {
         song_title: song.trim(),
         artist: artist.trim(),
-      });
+      }, { trap, startedAt: openedAt.current });
       setStatus('success');
     } catch {
       setError('We couldn’t send your song request. Please try again in a moment.');
@@ -62,6 +65,7 @@ export const SongRequestModal: React.FC<SongRequestModalProps> = ({ onClose }) =
           </div>
         ) : (
           <form onSubmit={submit}>
+            <HoneypotField id="hp-song" value={trap} onChange={setTrap} />
             <p className="song-description">What would you like to hear? Add your favorite track to our conference song requests.</p>
             <label htmlFor="song-name">Song name <span aria-hidden="true">*</span></label>
             <input id="song-name" name="song" placeholder="Enter your favorite song" autoFocus required maxLength={120} value={song} disabled={status === 'sending'}
