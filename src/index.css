@@ -955,7 +955,7 @@ input, select, textarea {
 .conference-letter p { color: #ddcfd2; font-size: 14px; line-height: 1.95; margin-bottom: 18px; }
 .letter-signature { border-top: 1px solid #c8686826; padding-top: 24px; margin-top: 28px; font-family: Georgia, serif; font-style: italic; font-size: 30px; color: #f5dad4; }
 .letter-signature span { display: block; margin-top: 8px; font-family: var(--font-sans); font-style: normal; font-size: 10px; letter-spacing: .1em; color: #ba939a; }
-.home-highlights { width: min(1100px, calc(100% - 40px)); margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.home-highlights { width: min(1100px, calc(100% - 40px)); margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .home-highlight { display: flex; flex-direction: column; align-items: flex-start; gap: 15px; text-align: left; padding: 28px; background: #170e13; border: 1px solid #c8686826; border-radius: 8px; color: #d99898; }
 button.home-highlight { cursor: pointer; transition: background .2s, border-color .2s; }
 button.home-highlight:hover { background: #29131d; border-color: #c8686866; }

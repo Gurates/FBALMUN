@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ArrowRight, ArrowDown, Compass, Landmark, Flame, MapPin, ExternalLink } from 'lucide-react';
+import { ArrowRight, ArrowDown, Compass, Landmark, MapPin, ExternalLink } from 'lucide-react';
 import { PageView } from './Navbar';
 import { CONFERENCE_LETTERS } from '../data/conferenceData';
 
@@ -131,7 +131,6 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, targetDate = DEF
       </section>
       <section className="home-highlights" aria-label="Conference highlights">
         <button className="home-highlight" onClick={() => onNavigate('committees')}><Landmark size={24} /><h3>9 Elite Chambers</h3><p>Discover our General Assembly and specialized bodies.</p><ArrowRight size={18} /></button>
-        <button className="home-highlight" onClick={() => onNavigate('committees')}><Flame size={24} /><h3>Crisis Simulation</h3><p>Step into history and shape the course of international debate.</p><ArrowRight size={18} /></button>
         <div className="home-highlight"><MapPin size={24} /><h3>Aliağa, İzmir</h3><p>Three days of diplomacy, dialogue, and new perspectives. February 1–3, 2027.</p></div>
       </section>
       <section className="home-location" aria-labelledby="location-title">
