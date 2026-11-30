@@ -3,7 +3,7 @@ import { ArrowRight, ArrowDown, Compass, Landmark, Flame, MapPin, ExternalLink }
 import { PageView } from './Navbar';
 import { CONFERENCE_LETTERS } from '../data/conferenceData';
 
-export const DEFAULT_TARGET_DATE = '2026-12-04T09:00:00+03:00';
+export const DEFAULT_TARGET_DATE = '2027-02-01T09:00:00+03:00';
 interface HomePageProps { onNavigate: (page: PageView) => void; targetDate?: string; }
 const calculateTimeLeft = (target: string) => {
   const diff = Math.max(0, new Date(target).getTime() - Date.now()) || 0;
@@ -91,7 +91,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, targetDate = DEF
         <div className="theatre-valance" />
       </div>
       <section className="theatre-hero" aria-labelledby="home-title">
-        <p className="theatre-eyebrow">İZMİR · 04 — 06 DECEMBER 2026</p>
+        <p className="theatre-eyebrow">ALİAĞA, İZMİR · 01 — 03 FEBRUARY 2027</p>
         <h1 id="home-title">FBALMUN<span>2026</span></h1>
         <p className="theatre-tagline">The Grand Stage of Diplomacy</p>
         <div className="countdown-container theatre-countdown" aria-label="Countdown to the conference">
@@ -132,14 +132,14 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, targetDate = DEF
       <section className="home-highlights" aria-label="Conference highlights">
         <button className="home-highlight" onClick={() => onNavigate('committees')}><Landmark size={24} /><h3>9 Elite Chambers</h3><p>Discover our General Assembly and specialized bodies.</p><ArrowRight size={18} /></button>
         <button className="home-highlight" onClick={() => onNavigate('committees')}><Flame size={24} /><h3>Crisis Simulation</h3><p>Step into history and shape the course of international debate.</p><ArrowRight size={18} /></button>
-        <div className="home-highlight"><MapPin size={24} /><h3>İzmir 2026</h3><p>Three days of diplomacy, dialogue, and new perspectives. December 4–6, 2026.</p></div>
+        <div className="home-highlight"><MapPin size={24} /><h3>Aliağa, İzmir</h3><p>Three days of diplomacy, dialogue, and new perspectives. February 1–3, 2027.</p></div>
       </section>
       <section className="home-location" aria-labelledby="location-title">
-        <p className="theatre-eyebrow">MEET US IN İZMİR</p>
+        <p className="theatre-eyebrow">MEET US IN ALİAĞA, İZMİR</p>
         <h2 id="location-title">A meeting point for new perspectives.</h2>
-        <a className="home-map-link" href="https://www.google.com/maps/search/?api=1&query=Konak%2C%20Izmir%2C%20Turkey" target="_blank" rel="noopener noreferrer" aria-label="Open Konak, İzmir in Google Maps (new tab)">
+        <a className="home-map-link" href="https://maps.apple.com/place?map=transit&place-id=I49D1847C166BE395&address=Yeni+Mah.%2C+1413+Sok.+No%3A9%2C+35800+Alia%C4%9Fa+%C4%B0zmir%2C+T%C3%BCrkiye&coordinate=38.783737%2C26.976918&name=Alia%C4%9Fa+Fen+Bilimleri+Okullar%C4%B1&_provider=9902" target="_blank" rel="noopener noreferrer" aria-label="Open Aliağa Fen Bilimleri Okulları in Maps (new tab)">
           <div className="home-map-art" aria-hidden="true"><span className="map-pin-halo"><MapPin size={36} /></span></div>
-          <div className="home-map-caption"><div><span>CONFERENCE LOCATION</span><h3>Konak, İzmir</h3><p>İzmir, Türkiye</p></div><span className="map-open">OPEN IN MAPS <ExternalLink size={18} /></span></div>
+          <div className="home-map-caption"><div><span>CONFERENCE LOCATION</span><h3>Aliağa Fen Bilimleri Okulları</h3><p>Yeni Mah., 1413 Sok. No:9, 35800 Aliağa / İzmir, Türkiye</p></div><span className="map-open">OPEN IN MAPS <ExternalLink size={18} /></span></div>
         </a>
       </section>
       <footer className="home-footer">© {new Date().getFullYear()} FBALMUN · MODEL UNITED NATIONS · ALL RIGHTS RESERVED</footer>

@@ -53,7 +53,7 @@ export const Venue: React.FC = () => {
               <div className="bg-black/60 backdrop-blur-md p-4 sm:p-5 rounded-xl border border-white/10 max-w-xl">
                 <div className="flex items-center gap-2 text-amber-400 text-xs font-mono mb-1">
                   <MapPin className="w-3.5 h-3.5" />
-                  <span>ALSANCAK, KONAK, İZMİR</span>
+                  <span>YENİ MAH., 1413 SOK. NO:9, ALİAĞA, İZMİR</span>
                 </div>
                 <h3 className="font-serif text-xl sm:text-2xl font-bold text-white">
                   Historic Waterfront Plenary & Chambers
@@ -61,7 +61,7 @@ export const Venue: React.FC = () => {
               </div>
 
               <a
-                href="https://maps.google.com"
+                href="https://maps.apple.com/place?map=transit&place-id=I49D1847C166BE395&address=Yeni+Mah.%2C+1413+Sok.+No%3A9%2C+35800+Alia%C4%9Fa+%C4%B0zmir%2C+T%C3%BCrkiye&coordinate=38.783737%2C26.976918&name=Alia%C4%9Fa+Fen+Bilimleri+Okullar%C4%B1&_provider=9902"
                 target="_blank"
                 rel="noreferrer"
                 className="btn-secondary text-xs py-3 px-5 self-start sm:self-auto bg-black/70 backdrop-blur-md border-white/20 hover:border-amber-400"
@@ -105,7 +105,7 @@ export const Venue: React.FC = () => {
             <div>
               <h5 className="font-serif text-base font-bold text-white mb-1">Airport Transit</h5>
               <p className="text-xs text-slate-400 leading-relaxed font-sans">
-                Direct Havaş shuttles from İzmir Adnan Menderes Airport (ADB) directly to Alsancak central hub.
+                Direct Havaş shuttles from İzmir Adnan Menderes Airport (ADB) with onward transfer to Aliağa.
               </p>
             </div>
           </div>

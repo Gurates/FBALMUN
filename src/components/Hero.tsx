@@ -17,7 +17,7 @@ export const Hero: React.FC<HeroProps> = () => {
 
   useEffect(() => {
     const targetDate = new Date();
-    targetDate.setDate(targetDate.getDate() + 30);
+    targetDate.setTime(new Date('2027-02-01T09:00:00+03:00').getTime());
     const targetTime = targetDate.getTime();
 
     const interval = setInterval(() => {

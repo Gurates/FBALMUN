@@ -67,7 +67,7 @@ export const CommitteesPage: React.FC<CommitteesPageProps> = ({ onNavigate, onSe
           );
         })}
       </div>
-      <footer className="committees-end"><span>FBALMUN 2026 · İzmir</span><a href="#committees-top">Back to top <ArrowUp size={15} /></a></footer>
+      <footer className="committees-end"><span>FBALMUN 2026 · Aliağa, İzmir</span><a href="#committees-top">Back to top <ArrowUp size={15} /></a></footer>
     </div>
   </div>
 );

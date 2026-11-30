@@ -6,9 +6,9 @@ export const CONFERENCE_INFO = {
   year: '2026',
   tagline: 'IGNITING GLOBAL DIPLOMACY',
   subheading: 'Where diplomatic intellect meets the crucible of international crisis. Delegates unite to forge tomorrow’s sovereign resolutions.',
-  dates: 'DECEMBER 04 – 06, 2026',
-  location: 'THE IMPERIAL CONGRESS PALACE, İZMİR',
-  coordinates: '38.4237° N, 27.1428° E',
+  dates: 'FEBRUARY 01 – 03, 2027',
+  location: 'ALİAĞA FEN BİLİMLERİ OKULLARI, ALİAĞA, İZMİR',
+  coordinates: '38.7837° N, 26.9769° E',
   registrationDeadline: '2026-11-27T23:59:59',
   stats: [
     { label: 'SPECIALIZED CHAMBERS', value: '12', description: 'From General Assembly to high-intensity Crisis', iconName: 'Shield' },
@@ -163,7 +163,7 @@ export const SCHEDULE_DATA: DaySchedule[] = [
     day: 1,
     title: 'DAY 01',
     theme: 'THE SPARK',
-    date: 'Friday, December 04, 2026',
+    date: 'Monday, February 01, 2027',
     sessions: [
       { time: '08:30 – 10:00', title: 'Delegate Registration & Badge Accreditation', location: 'Grand Atrium Hall', type: 'break', description: 'Arrival of international delegations, verification of credentials, delegate packet collection.' },
       { time: '10:00 – 11:45', title: 'Solemn Opening Ceremony & Torch Lighting', location: 'Plenary Grand Amphitheater', type: 'plenary', description: 'Opening address by Secretary-General, keynote speeches by guest diplomats, inaugural ceremony.' },
@@ -177,7 +177,7 @@ export const SCHEDULE_DATA: DaySchedule[] = [
     day: 2,
     title: 'DAY 02',
     theme: 'THE CRUCIBLE',
-    date: 'Saturday, December 05, 2026',
+    date: 'Tuesday, February 02, 2027',
     sessions: [
       { time: '09:00 – 11:30', title: 'Committee Session III: Draft Resolution Mergers', location: 'Assigned Committee Chambers', type: 'caucus', description: 'Intensive unmoderated caucusing, clause-by-clause drafting, coalition alignment.' },
       { time: '11:30 – 13:00', title: 'Flashpoint Crisis Directive 01 / UNSC Emergency Order', location: 'Crisis & Security Chambers', type: 'crisis', description: 'Breaking news broadcast: Sudden geopolitical escalation requiring rapid cabinet response.' },
@@ -191,7 +191,7 @@ export const SCHEDULE_DATA: DaySchedule[] = [
     day: 3,
     title: 'DAY 03',
     theme: 'THE BEACON',
-    date: 'Sunday, December 06, 2026',
+    date: 'Wednesday, February 03, 2027',
     sessions: [
       { time: '09:30 – 12:00', title: 'Committee Session VI: Final Voting Procedure', location: 'Assigned Committee Chambers', type: 'caucus', description: 'Roll call votes on draft resolutions. Passage of historic conference treaties.' },
       { time: '12:15 – 13:30', title: 'Farewell Luncheon & Commemorative Photo', location: 'Palace Courtyard', type: 'break', description: 'Delegation photography and informal closing conversations.' },
@@ -205,7 +205,7 @@ export const VENUE_INFO = {
   title: 'THE IMPERIAL CONGRESS PALACE',
   subtitle: 'A Masterpiece of Heritage & Modern Diplomatic Grandeur',
   city: 'İzmir, Turkey',
-  address: 'Alsancak, Konak, İzmir',
+  address: 'Yeni Mah., 1413 Sok. No:9, 35800 Aliağa / İzmir',
   description: 'Situated on the historic shores of the Aegean Sea, the Imperial Congress Palace provides world-class plenary amphitheaters, acoustic-engineered committee chambers, and panoramic diplomatic lounges.',
   highlights: [
     { title: 'Plenary Amphitheater', desc: 'State-of-the-art 1,200 seat acoustic auditorium for ceremonies and General Assembly debate.' },
@@ -218,25 +218,29 @@ export const VENUE_INFO = {
 // Temporary welcome copy; replace these paragraphs with the hosts' final letters.
 export const CONFERENCE_LETTERS = [
   {
-    name: 'Buse',
-    role: 'Conference Host · FBALMUN 2026',
-    title: 'A stage for every voice.',
+    name: 'Damla Yıldız',
+    role: 'Secretary General of FBALMUN’27',
+    title: 'Together, beyond the debate.',
     paragraphs: [
-      'Dear Delegates, Advisors, and Distinguished Guests,',
-      'It is a pleasure to welcome you to FBALMUN 2026. Our conference begins with a simple belief: every voice can bring a new perspective, and every conversation can become the start of meaningful change.',
-      'As the curtains open in İzmir, we invite you to challenge your assumptions, listen with curiosity, and approach each debate with courage and respect. The ideas you share and the friendships you build will make this experience your own.',
-      'We look forward to welcoming you to our stage and writing this chapter together.'
+      'Esteemed Participants,',
+      'As the Secretary General, it is a pleasure to welcome you to FBALMUN’27. Throughout the making of this conference, we were never just individuals holding titles like Secretary General or Director General, but a team working hard to build something meaningful for you.',
+      'When we started the FBALMUN’27 journey, our goal was simple: to create a conference that leaves everyone genuinely happy. MUN might seem like it is all about debates and winning Best Delegate, yet looking back, you realize it has always been much more than an academic simulation. I wish you a session filled not only with diplomacy, but with true friendships, lasting bonds, and fresh perspectives on how the world works.',
+      'Before finishing, remember that doing what makes you feel like you are right where you belong is always the right choice. Keep following your dreams and enjoying the things that shape you positively.',
+      'I look forward to meeting you all at FBALMUN’27.',
+      'Yours faithfully,'
     ]
   },
   {
-    name: 'Damla',
-    role: 'Conference Host · FBALMUN 2026',
-    title: 'Together, beyond the debate.',
+    name: 'Buse Şimşek',
+    role: 'Director General of FBALMUN’27',
+    title: 'A stage for every voice.',
     paragraphs: [
-      'Dear Members of the FBALMUN Community,',
-      'Welcome to a gathering built on collaboration, imagination, and the willingness to understand one another. FBALMUN 2026 is an invitation to explore difficult questions and discover what we can achieve together.',
-      'Whether this is your first committee or your next diplomatic adventure, we hope you find the confidence to speak, the patience to listen, and the inspiration to keep learning. Every resolution begins with people choosing to work side by side.',
-      'We are excited to meet you in İzmir and share three memorable days of debate, discovery, and friendship.'
+      'Esteemed Participants,',
+      'It is an absolute privilege to welcome you all to FBALMUN’27 as your Director General. Organizing a conference of this scale takes more than logistics and schedules,it takes a group of people who genuinely care about what they are building. Rather than hiding behind formal titles, our entire Secretariat worked side by side with a single purpose: making sure every moment of this conference is worth your while.',
+      'To those who haven\'t experienced it yet, MUN often sounds like a strict arena of formal speeches, resolutions, and awards. In reality, the moments that stay with you long after the closing gavel aren\'t just the debates they are the unexpected friendships forged in the hallways, the shared laughs during unmoderated caucuses, and the sudden realization that your voice actually matters. We designed FBALMUN’27 with the hope that you will leave not just as stronger delegates, but with memories you will hold onto for years.',
+      'Never underestimate the value of investing your time in things that challenge you, excite you, and remind you of what you are capable of. Stay curious, speak up, and let yourself enjoy the process.',
+      'Counting down the days until I get to welcome you in person at FBALMUN’27.',
+      'Warm regards,'
     ]
   }
 ];
