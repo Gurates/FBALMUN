@@ -12,7 +12,7 @@ export const CommitteesPage: React.FC<CommitteesPageProps> = ({ onNavigate, onSe
   <div className="committees-page">
     <div className="committees-content">
       <header className="committees-intro" id="committees-top">
-        <p className="committees-eyebrow">FBALMUN 2026 · {COMMITTEES_DATA.length} COMMITTEES</p>
+        <p className="committees-eyebrow">FBALMUN 2027 · {COMMITTEES_DATA.length} COMMITTEES</p>
         <h1>Our Committees</h1>
         <p className="committees-intro-copy">Explore the agendas, meet the academic teams, and find your place in the debate.</p>
         <nav className="committees-index" aria-label="Jump to a committee">
@@ -67,7 +67,7 @@ export const CommitteesPage: React.FC<CommitteesPageProps> = ({ onNavigate, onSe
           );
         })}
       </div>
-      <footer className="committees-end"><span>FBALMUN 2026 · Aliağa, İzmir</span><a href="#committees-top">Back to top <ArrowUp size={15} /></a></footer>
+      <footer className="committees-end"><span>FBALMUN 2027 · Aliağa, İzmir</span><a href="#committees-top">Back to top <ArrowUp size={15} /></a></footer>
     </div>
   </div>
 );

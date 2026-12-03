@@ -63,7 +63,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentPage, onNavigate }) => {
                   FBALMUN
                 </span>
                 <span className="text-[10px] font-mono font-semibold text-amber-400">
-                  '26
+                  '27
                 </span>
               </div>
             </button>

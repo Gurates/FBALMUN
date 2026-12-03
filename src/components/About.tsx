@@ -82,7 +82,7 @@ export const About: React.FC = () => {
                 </div>
 
                 <div className="mt-6 pt-4 border-t border-white/5 flex items-center justify-between text-[11px] font-mono text-slate-500">
-                  <span>FBALMUN 2026</span>
+                  <span>FBALMUN 2027</span>
                   <span className="text-amber-500/80">CORE CHARTER</span>
                 </div>
               </div>

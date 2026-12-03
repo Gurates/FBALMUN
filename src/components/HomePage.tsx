@@ -92,7 +92,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, targetDate = DEF
       </div>
       <section className="theatre-hero" aria-labelledby="home-title">
         <p className="theatre-eyebrow">ALİAĞA, İZMİR · 01 — 03 FEBRUARY 2027</p>
-        <h1 id="home-title">FBALMUN<span>2026</span></h1>
+        <h1 id="home-title">FBALMUN<span>2027</span></h1>
         <p className="theatre-tagline">The Grand Stage of Diplomacy</p>
         <div className="countdown-container theatre-countdown" aria-label="Countdown to the conference">
           {timeLeft.map((value, index) => (

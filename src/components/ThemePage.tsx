@@ -63,7 +63,7 @@ export const ThemePage: React.FC<ThemePageProps> = ({ onNavigate }) => {
               Throughout history, the torch has symbolized illumination piercing through the dark of crisis, while fire represents the crucible where disparate interests clash, refine, and coalesce into enduring treaty consensus.
             </p>
             <p className="text-sm sm:text-base text-slate-400 leading-relaxed font-sans">
-              FBALMUN 2026 brings this sovereign symbolism to the forefront of international debate. Delegates are challenged not merely to deliver speeches, but to command crisis chambers, de-escalate flashpoints, and forge the historic flame of global diplomacy.
+              FBALMUN 2027 brings this sovereign symbolism to the forefront of international debate. Delegates are challenged not merely to deliver speeches, but to command crisis chambers, de-escalate flashpoints, and forge the historic flame of global diplomacy.
             </p>
           </div>
 

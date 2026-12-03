@@ -3,7 +3,7 @@ import { Speaker, Committee, DaySchedule, StatItem } from '../types';
 export const CONFERENCE_INFO = {
   name: 'FBALMUN',
   edition: 'XXVI EDITION',
-  year: '2026',
+  year: '2027',
   tagline: 'IGNITING GLOBAL DIPLOMACY',
   subheading: 'Where diplomatic intellect meets the crucible of international crisis. Delegates unite to forge tomorrow’s sovereign resolutions.',
   dates: 'FEBRUARY 01 – 03, 2027',

@@ -30,7 +30,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                     FBALMUN
                   </span>
                   <span className="text-[10px] px-1.5 py-0.5 rounded font-mono font-semibold tracking-wider bg-amber-500/10 text-amber-400 border border-amber-500/25">
-                    2026
+                    2027
                   </span>
                 </div>
                 <span className="text-[9px] tracking-[0.25em] text-slate-400 uppercase font-sans">
